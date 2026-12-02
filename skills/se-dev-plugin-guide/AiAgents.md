@@ -23,6 +23,9 @@ Coding agents such as Claude Code work well on plugins when they have the right 
 
 Agents cost money if you use them a lot, but they save a lot of time on this kind of work.
 
+To add a feature to someone else's plugin, such as support for new hardware, follow
+[Improve an existing plugin with a coding agent](ImproveExistingPlugin.md).
+
 ## When you are the agent
 
 - Start from [`se-dev`](../se-dev/SKILL.md) for the skill map, then read the project's `AGENTS.md` and
