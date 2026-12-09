@@ -17,9 +17,9 @@ of the coding, and you can use the result in your own game before the plugin's a
    folder. It decompiles the game and indexes the code, which takes 5 to 15 minutes. If you skip this, the
    agent does it on first use and you wait then.
 6. Load your fork into Pulsar as a development folder ([LocalTesting.md](LocalTesting.md)): start Pulsar
-   with `-sources`, click **Sources**, then **Add Development Folder**, and pick the clone. Disable the hub
-   version of the same plugin, since both have the same `Id`. Check that the unchanged fork works like the
-   hub version before you change anything.
+   with `-sources`, click **Sources**, then **Add Development Folder**, and pick the clone. The fork has the
+   same `Id` as the hub version, so Pulsar loads the fork in its place while the development folder is
+   added. Check that the unchanged fork works like the hub version before you change anything.
 7. Ask the agent to add the feature. For new hardware, for example: "Add support for <hardware> to this
    plugin. Make the hardware selectable in the plugin's settings and keep the original hardware as the
    default. Don't break the original code path. Build a test suite from the protocol document."
