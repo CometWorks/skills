@@ -36,7 +36,7 @@ Trace loader semantics, not just XML presence:
 - Omitted `SourceDirectories` means the whole repository is selected for compilation; when present, ensure required source is included and tests, samples, and tooling are excluded.
 - `NuGetReferences` are restored for loader compilation; project-file package/reference declarations are not a substitute.
 - `AssetFolder` is handed to the plugin asset-loading callback; audit that asset closure and path.
-- Resolve `DependencyIds`, `AlternateVersions`, `Hidden`, runtime, and platform fields far enough to establish what is installed and loaded together.
+- Resolve `DependencyIds`, `AlternateVersions`, `Hidden`, `Runtimes`, and `Platforms` far enough to establish what is installed and loaded together. Check every `Runtimes` and `Platforms` restriction against the code, as [Platform and runtime restrictions](ReviewPolicy.md#platform-and-runtime-restrictions) says.
 
 The hub manifest is authoritative. Do not report a target repository's backup manifest `<Commit>` as stale. If a backup manifest exists, ignore its commit value but compare other loader-relevant fields such as source directories, NuGet references, assets, and dependencies for meaningful drift.
 

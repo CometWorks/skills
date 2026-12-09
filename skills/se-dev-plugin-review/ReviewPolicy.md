@@ -45,6 +45,34 @@ Ask what information or action a vanilla player could obtain in the same situati
 - Prefer direct, boring code. Flag needless complexity only when it increases audit cost, bug risk, or compatibility risk; omit taste-only feedback.
 - Swallowed exceptions are acceptable only for narrowly understood, genuinely optional behavior. Otherwise preserve enough context to diagnose failure.
 
+## Platform and runtime restrictions
+
+A plugin may only be kept off a platform or runtime for a reason its code shows. The manifest sets the limits with `<Runtimes>` and `<Platforms>`, and `<Asset>` and `<NuGetReferences>/<PackageReference>` entries take the same two names as attributes. Pulsar and Magnetar check them in `Tools.IsSupportedEnvironment` (`Shared/Tools.cs`): values are split on `;` or `,` and compared case-insensitively, and an omitted or empty field matches everything. The loader reports these values:
+
+| Field | Value | Reported on |
+| --- | --- | --- |
+| `Runtimes` | `CLR` | SE1 Legacy, .NET Framework 4.8 on Windows |
+| `Runtimes` | `Mono` | a .NET Framework build running on Mono |
+| `Runtimes` | `CoreCLR` | SE1 Interim, .NET 10 on Windows and Linux |
+| `Platforms` | `Windows` | native Windows |
+| `Platforms` | `Linux` | native Linux |
+| `Platforms` | `Proton` | Wine or Proton, reported instead of `Windows` |
+
+Any other value matches nothing. Older manifests still carry `NETFramework` or `NETCoreApp`; flag such a value only in a new or changed manifest, and treat a list of nothing but unknown values as a plugin that never loads. `<Platforms>Windows</Platforms>` also leaves out Proton players, so ask whether that was intended.
+
+For every restriction in a new or changed manifest, find what in the code needs it:
+
+- `Windows` only, or `Windows` and `Proton`: P/Invoke into Windows DLLs, a Windows-only native library or SDK, COM, the registry, or Windows Forms and WPF types that need a Windows desktop.
+- `Linux` only: Linux syscalls or native libraries, or a plugin that exists to fix something on Linux.
+- `CLR` only, which is SE1 Legacy: .NET Framework APIs missing from .NET 10, such as `AppDomain` creation, remoting or `BinaryFormatter`.
+- `CoreCLR` only, which is SE1 Interim: .NET 10 APIs or runtime features that .NET Framework 4.8 lacks and no NuGet package supplies, or code written against the Interim game build.
+
+When nothing in the code needs the restriction, question it in the review and ask the author to widen or drop the field. When a small, contained change would remove the blocker, suggest it: `Path.Combine` instead of hard-coded `\` separators, `MyFileSystem.UserDataPath` instead of a Windows profile path, a `NuGetReferences` package that backports a .NET 10 API to .NET Framework, or an `#if NETCOREAPP` or `#if LINUX` branch. Pulsar and Magnetar define `NETCOREAPP` when they compile on .NET 10 and `LINUX` when they compile on Linux, for every plugin; `NETFRAMEWORK` is defined only for trusted plugins, so suggest `#if !NETCOREAPP` for the .NET Framework branch. Do not ask for a port that means a large rewrite, a replacement library that is incomplete or unproven in Space Engineers, or native code the author would have to build and maintain for another platform. In those cases accept the restriction and say why.
+
+Example the review questions: `<Platforms>Windows</Platforms>` with `<Runtimes>CLR</Runtimes>` on a plugin whose code is Harmony patches on HUD classes, `System.IO` calls and game APIs. Nothing there needs Windows or .NET Framework, so ask the author to drop both fields, or name the code that needs them.
+
+Example the review accepts: `<Platforms>Windows;Proton</Platforms>` on a plugin that reads raw input through `[DllImport("user32.dll")]` calls and has no Linux code path. Writing that input path for Linux is new work, not a swap, so the restriction stands.
+
 ## Evidence and stopping rules
 
 - Distinguish `verified`, `not present in the reviewed scope`, `not run`, and `unable to verify`.

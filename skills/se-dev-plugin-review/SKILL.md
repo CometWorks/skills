@@ -27,7 +27,7 @@ This routing is a hard gate. `new_registration` (including a changed target repo
 Then read:
 
 1. [Review paths](ReviewPaths.md) and follow the script-selected `new_registration` or `version_bump` path.
-2. [Review policy](ReviewPolicy.md) for security, fairness, filesystem, compatibility, performance, and readability gates.
+2. [Review policy](ReviewPolicy.md) for security, fairness, filesystem, platform and runtime restriction, compatibility, performance, and readability gates.
 3. [Review style and evidence provenance](ReviewStyle.md) for the GitHub review body.
 4. [GitHub workflow](GitHubWorkflow.md) for preview and confirmed posting.
 

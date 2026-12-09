@@ -23,6 +23,7 @@ Follow [ReviewPaths.md](ReviewPaths.md) and [ReviewPolicy.md](ReviewPolicy.md), 
 - Trace secrets, outbound requests, filesystem access, server-management actions, and companion Magnetar messages.
 - Check UI assets/routes are scoped to the plugin and do not clobber Quasar or other plugins.
 - Verify ordinary UI follows Quasar/MudBlazor conventions unless deviation is justified.
+- Quasar runs on .NET 10 on Windows and Linux. `<Platforms>` takes `Windows` and `Linux`, and there is no `<Runtimes>`. Check a Windows-only or Linux-only plugin against its code as [Platform and runtime restrictions](ReviewPolicy.md#platform-and-runtime-restrictions) says.
 - Scrutinize `ImplicitLoading`; it expands installation impact but never authorizes plugin self-update code.
 
 Use Quasar source or documentation to confirm host behavior. Do not apply Pulsar/Magnetar loader mechanics or multiplayer-cheat conclusions where they do not fit; evaluate authorization and managed-server impact instead.
