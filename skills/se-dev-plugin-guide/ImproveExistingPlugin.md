@@ -4,6 +4,7 @@ You want a plugin to do something it doesn't do yet, such as support new hardwar
 protocol, a different controller or a new display. Extending the existing plugin is usually less work than
 writing a new one, because it already hooks into the game in the right places. A coding agent can do most
 of the coding, and you can use the result in your own game before the plugin's author has seen it.
+The same steps are on the web at https://cometworks.github.io/improve-plugin/.
 
 1. Pick a frontier model and a coding agent, such as Claude Code.
 2. Ask the agent to research the new hardware and write its protocol down in a document in the repository.
