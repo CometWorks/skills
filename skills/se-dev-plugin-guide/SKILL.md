@@ -30,7 +30,7 @@ Read only the page the question needs:
 | The hub manifest XML, field by field | [Manifest.md](Manifest.md) |
 | Submitting to PluginHub, MagnetarHub, QuasarHub; updates; registering a Workshop mod | [Submitting.md](Submitting.md) |
 | Using coding agents and these skills | [AiAgents.md](AiAgents.md) |
-| Extending someone else's plugin (e.g. new hardware) with a coding agent: fork, dev folder, PR | [ImproveExistingPlugin.md](ImproveExistingPlugin.md) |
+| Extending someone else's plugin (e.g. new hardware) with a coding agent: fork, dev folder, remote plugin for testers, PR | [ImproveExistingPlugin.md](ImproveExistingPlugin.md) |
 | C# version, NuGet, data files, Linux | [FAQ.md](FAQ.md) |
 
 ## Key facts

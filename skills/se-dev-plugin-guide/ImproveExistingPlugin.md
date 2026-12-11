@@ -32,6 +32,12 @@ of the coding, and you can use the result in your own game before the plugin's a
 Your fork works from the development folder the whole time, so you can use the new feature before the
 author merges or releases it.
 
+Other players can try your fork before then too. In Pulsar's **Sources** dialog they click
+**Add Remote Plugin** and enter your GitHub user name, the repository name, the branch and the manifest XML
+file. Pulsar builds the plugin from the latest commit of that branch, checks it for new commits every two
+hours, and loads it in place of the hub version, just like your development folder. Ask them only once you
+have pushed a version that works for you.
+
 If the author doesn't answer and you want to publish the fork as a plugin of its own, check the original's
 license first, then follow [Submitting.md](Submitting.md) with a new `Id` and name, and say in the hub pull
 request which plugin it is based on.
