@@ -45,9 +45,9 @@ In `Data/CodeIndex/` after preparation:
 | `namespace_usages.csv` | Namespace usages |
 | `interface_declarations.csv` | Interface declarations |
 | `interface_usages.csv` | Interface usages |
-| `class_declarations.csv` | Class declarations |
+| `class_declarations.csv` | Class declarations, including `record` and `record class` |
 | `class_usages.csv` | Class usages |
-| `struct_declarations.csv` | Struct declarations |
+| `struct_declarations.csv` | Struct declarations, including `record struct` |
 | `struct_usages.csv` | Struct usages |
 | `enum_declarations.csv` | Enum declarations |
 | `enum_usages.csv` | Enum usages |
@@ -100,7 +100,7 @@ namespace,declaring_type,method_name,signature,file_path,start_line,end_line,des
 | Column | Description |
 |--------|-------------|
 | `namespace` | Full namespace of declaring class |
-| `declaring_type` | Class name (for inner classes: `ParentClass.ChildClass`) |
+| `declaring_type` | Name of the type containing the method (nested types without the enclosing type's name) |
 | `method_name` | Method name |
 | `signature` | Full method signature on single line (whitespace normalized) |
 | `file_path` | Relative path from `Data/Decompiled/` folder |

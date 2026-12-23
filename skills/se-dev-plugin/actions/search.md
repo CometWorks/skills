@@ -54,9 +54,9 @@ uv run search_plugins.py <category> <symbol_type> <pattern> [options]
 ```
 
 ### Categories
-- `class` - Classes and records
+- `class` - Classes, including `record` and `record class`
 - `interface` - Interfaces
-- `struct` - Structs
+- `struct` - Structs, including `record struct`
 - `enum` - Enums
 - `method` - Methods
 - `field` - Fields (member variables)

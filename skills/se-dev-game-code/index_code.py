@@ -428,7 +428,10 @@ class FileProcessor:
             elif node.type == "delegate_declaration":
                 self._process_delegate(node, context, result)
             elif node.type == "record_declaration":
-                self._process_class(node, context, result)
+                if self._is_struct(node):
+                    self._process_struct(node, context, result)
+                else:
+                    self._process_class(node, context, result)
             elif node.type in ("method_declaration", "constructor_declaration"):
                 self._process_method(node, context, result)
             elif node.type == "field_declaration":
@@ -446,13 +449,28 @@ class FileProcessor:
         context["declaring_type"] = prev_declaring_type
         context["method"] = prev_method
 
+    @staticmethod
+    def _is_struct(node: Node) -> bool:
+        """Whether a type declaration node declares a value type.
+
+        The grammar has a single `record_declaration` node for `record`,
+        `record class` and `record struct`. Only the keyword token among its
+        children tells them apart.
+        """
+        return node.type == "struct_declaration" or (
+            node.type == "record_declaration"
+            and any(child.type == "struct" for child in node.children)
+        )
+
     # Matches a type declaration at the start of a line, after optional
     # indentation, attributes and modifiers. Same shape as the ad-hoc detector
-    # that originally found the eleven missing types.
+    # that originally found the eleven missing types. `record struct` and
+    # `record class` report the second keyword as their kind.
     _SCAN_DECL_RE = re.compile(
         r"^\s*(?:\[[^\]]*\]\s*)*"
         r"(?:(?:public|private|protected|internal|static|sealed|abstract|"
         r"partial|unsafe|new|readonly|ref|file|extern)\s+)*"
+        r"(?:record\s+(?=(?:struct|class)\s))?"
         r"(?P<kind>class|struct|interface|enum|record)\s+"
         r"(?P<name>[A-Za-z_]\w*)"
     )
@@ -558,7 +576,9 @@ class FileProcessor:
                 decl_match = self._SCAN_DECL_RE.match(code)
                 if decl_match:
                     rest = code[decl_match.end() :]
-                    head = rest.split("{", 1)[0].split(" where ", 1)[0]
+                    head = re.split(r"[{;]| where ", rest, maxsplit=1)[0]
+                    # `[property: Attr]` in a positional record is not a base list.
+                    head = re.sub(r"\[\w+:", "[", head)
                     bases: List[str] = []
                     if ":" in head:
                         bases = self._split_base_text(head.split(":", 1)[1])
@@ -579,6 +599,12 @@ class FileProcessor:
                         open_stack.append(pending)
                         declarations.append(pending)
                         pending = None
+                elif char == ";" and pending is not None:
+                    # No body, as in `record struct Foo(int X);`. Left pending,
+                    # it would take the next type's or member's braces.
+                    pending["end_line"] = index + 1
+                    declarations.append(pending)
+                    pending = None
                 elif char == "}":
                     if open_stack and open_stack[-1].get("depth") == depth:
                         open_stack.pop()["end_line"] = index + 1
@@ -1373,7 +1399,7 @@ class FileProcessor:
                 )
                 result.interface_hierarchy_entries.append(hier_entry)
 
-        elif node.type == "struct_declaration":
+        elif self._is_struct(node):
             # Structs can only implement interfaces (no struct inheritance).
             # A struct with no base list implements nothing, so emit no row.
             if base_types:
@@ -1391,7 +1417,7 @@ class FileProcessor:
                 result.interface_implementation_entries.append(impl_entry)
 
         else:
-            # class_declaration or record_declaration.
+            # class_declaration, or a record_declaration of a reference type.
             # Every class has a base class: when none is written explicitly, or
             # the base list contains only interfaces, the base is the implicit
             # System.Object. We ALWAYS emit a ClassHierarchyEntry so that root
@@ -1442,7 +1468,7 @@ class FileProcessor:
                 result.interface_implementation_entries.append(impl_entry)
 
     def _process_class(self, node: Node, context: Dict, result: FileProcessingResult):
-        """Process class/record declaration"""
+        """Process class, `record` or `record class` declaration"""
         name = self._get_identifier_name(node)
         if not name:
             return
@@ -1472,7 +1498,7 @@ class FileProcessor:
         # (_process_type_hierarchy) where declared_interfaces is populated
 
     def _process_struct(self, node: Node, context: Dict, result: FileProcessingResult):
-        """Process struct declaration"""
+        """Process struct or `record struct` declaration"""
         name = self._get_identifier_name(node)
         if not name:
             return

@@ -71,7 +71,7 @@ namespace,declaring_type,method_name,signature,file_path,start_line,end_line,des
 #### Column Descriptions
 
 - `namespace` - Full namespace of declaring class
-- `declaring_type` - Class name (for inner classes: `ParentClass.ChildClass`)
+- `declaring_type` - Name of the type containing the method (nested types without the enclosing type's name)
 - `method_name` - Method name
 - `signature` - Full method signature on single line (whitespace normalized)
 - `file_path` - Relative path from `Data/Decompiled/` folder
@@ -271,7 +271,7 @@ class InterfaceImplementationEntry:
 
 ### Hierarchy Extraction Logic
 
-**In `_process_type_hierarchy()`, for classes and structs:**
+**In `_process_type_hierarchy()`, for classes and structs** (`record` and `record class` count as classes, `record struct` as a struct):
 1. Look for `base_list` child node
 2. Extract all type names from base list
 3. Check first item against `declared_interfaces` (from pass 1)
@@ -284,6 +284,13 @@ class InterfaceImplementationEntry:
 1. Look for `base_list` child node
 2. All items in the list are parent interfaces
 3. Create `InterfaceHierarchyEntry` for each parent
+
+### Parse Error Recovery
+
+Some decompiled files contain code the C# grammar cannot parse. For these,
+`_recover_from_parse_errors()` finds the type declarations with a text scan
+(`_scan_declarations()`). It adds the types the syntax tree lost, corrects line ranges
+and assigns members to the type that contains them.
 
 ### Type Resolution
 

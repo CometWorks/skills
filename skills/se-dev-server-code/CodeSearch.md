@@ -17,9 +17,9 @@ uv run search_server_code.py class declaration MyToolbar
 
 | Category | What It Searches |
 |----------|-----------------|
-| `class` | Class declarations and usages |
+| `class` | Class declarations and usages, including `record` and `record class` |
 | `interface` | Interface declarations and usages |
-| `struct` | Struct declarations and usages |
+| `struct` | Struct declarations and usages, including `record struct` |
 | `enum` | Enum declarations and usages |
 | `enum_member` | Enum member declarations (usages count as usages of the enum) |
 | `delegate` | Delegate declarations |
