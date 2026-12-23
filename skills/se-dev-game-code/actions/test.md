@@ -69,6 +69,12 @@ Test suite exercises all game code search capabilities:
 | Member usage vs enclosing method | m_cubeBlocks, CanHavePhysics, IsWorking, InitIDs |
 | Non-matching examples | Verify empty results don't crash |
 
+## Indexer Unit Tests
+
+`uv run test_index_code.py` checks how `index_code.py` reads declarations. It uses
+its own source text, so it works without preparation. Run it after changing the
+indexer.
+
 ## Verifying Results
 
 Each check asserts its own outcome, so reading the output is optional - the

@@ -312,7 +312,10 @@ class FileProcessor:
             elif node.type == 'enum_declaration':
                 self._process_enum(node, context, result)
             elif node.type == 'record_declaration':
-                self._process_class(node, context, result)
+                if self._is_struct(node):
+                    self._process_struct(node, context, result)
+                else:
+                    self._process_class(node, context, result)
             elif node.type in ('method_declaration', 'constructor_declaration'):
                 self._process_method(node, context, result)
             elif node.type == 'field_declaration':
@@ -329,6 +332,19 @@ class FileProcessor:
             context['namespace'] = prev_namespace
         context['declaring_type'] = prev_declaring_type
         context['method'] = prev_method
+
+    @staticmethod
+    def _is_struct(node: Node) -> bool:
+        """Whether a type declaration node declares a value type.
+
+        The grammar has a single `record_declaration` node for `record`,
+        `record class` and `record struct`. Only the keyword token among its
+        children tells them apart.
+        """
+        return node.type == 'struct_declaration' or (
+            node.type == 'record_declaration'
+            and any(child.type == 'struct' for child in node.children)
+        )
 
     def _get_identifier_name(self, node: Node) -> Optional[str]:
         if node.type in ('method_declaration', 'constructor_declaration'):
@@ -631,7 +647,7 @@ class FileProcessor:
                 )
                 result.interface_hierarchy_entries.append(hier_entry)
 
-        elif node.type == 'struct_declaration':
+        elif self._is_struct(node):
             # Structs can only implement interfaces (no struct inheritance)
             interface_fqns = []
             for iface in base_types:
@@ -646,7 +662,7 @@ class FileProcessor:
             result.interface_implementation_entries.append(impl_entry)
 
         else:
-            # class_declaration or record_declaration
+            # class_declaration, or a record_declaration of a reference type
             # First item could be base class or interface
             first_type = base_types[0]
             first_fqn = self._resolve_type_namespace(first_type, context['namespace'])
