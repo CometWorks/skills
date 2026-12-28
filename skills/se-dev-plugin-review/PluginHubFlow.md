@@ -1,6 +1,6 @@
 # PluginHub and MagnetarHub Flow
 
-Use this shared flow only for PRs in `StarCpt/PluginHub` or `CometWorks/magnetar-hub`.
+Use this shared flow only for PRs in `CometWorks/se1-pulsar-hub` or `CometWorks/magnetar-hub`.
 
 ## Deterministic preparation
 

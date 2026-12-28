@@ -12,7 +12,7 @@ import time
 
 from plugin_paths import DATA_DIR, PLUGINHUB_DIR
 
-REPO_URL = "https://github.com/StarCpt/PluginHub.git"
+REPO_URL = "https://github.com/CometWorks/se1-pulsar-hub.git"
 REFRESH_INTERVAL_SECONDS = 2 * 3600
 
 

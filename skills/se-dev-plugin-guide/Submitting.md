@@ -2,8 +2,8 @@
 
 | Plugin | Hub | Folder |
 |---|---|---|
-| Client plugin | [StarCpt/PluginHub](https://github.com/StarCpt/PluginHub) | `Plugins/` |
-| Client-side Workshop mod | [StarCpt/PluginHub](https://github.com/StarCpt/PluginHub) | `Plugins/Mods/` |
+| Client plugin | [CometWorks/se1-pulsar-hub](https://github.com/CometWorks/se1-pulsar-hub) | `Plugins/` |
+| Client-side Workshop mod | [CometWorks/se1-pulsar-hub](https://github.com/CometWorks/se1-pulsar-hub) | `Plugins/Mods/` |
 | Server plugin | [CometWorks/magnetar-hub](https://github.com/CometWorks/magnetar-hub) | `Plugins/` |
 | Quasar UI plugin | [CometWorks/quasar-hub](https://github.com/CometWorks/quasar-hub) | `Plugins/` |
 

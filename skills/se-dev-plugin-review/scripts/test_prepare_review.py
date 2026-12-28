@@ -24,24 +24,24 @@ class PrepareReviewTests(unittest.TestCase):
     def test_supported_pr(self):
         self.assertEqual(
             parse_pr_url(
-                "https://github.com/StarCpt/PluginHub/pull/187",
-                {"StarCpt/PluginHub", "CometWorks/magnetar-hub"},
+                "https://github.com/CometWorks/se1-pulsar-hub/pull/187",
+                {"CometWorks/se1-pulsar-hub", "CometWorks/magnetar-hub"},
             ),
-            ("StarCpt/PluginHub", 187),
+            ("CometWorks/se1-pulsar-hub", 187),
         )
 
     def test_rejects_lookalike_hub(self):
         with self.assertRaises(ReviewError):
             parse_pr_url(
                 "https://github.com/example/PluginHub/pull/187",
-                {"StarCpt/PluginHub", "CometWorks/magnetar-hub"},
+                {"CometWorks/se1-pulsar-hub", "CometWorks/magnetar-hub"},
             )
 
     def test_game_flow_rejects_quasar_hub(self):
         with self.assertRaises(ReviewError):
             parse_pr_url(
                 "https://github.com/CometWorks/quasar-hub/pull/1",
-                {"StarCpt/PluginHub", "CometWorks/magnetar-hub"},
+                {"CometWorks/se1-pulsar-hub", "CometWorks/magnetar-hub"},
             )
 
     def test_manifest_fields(self):

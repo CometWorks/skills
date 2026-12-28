@@ -7,7 +7,7 @@ from pathlib import Path
 from _review_common import prepare
 
 
-HUBS = {"StarCpt/PluginHub", "CometWorks/magnetar-hub"}
+HUBS = {"CometWorks/se1-pulsar-hub", "CometWorks/magnetar-hub"}
 
 
 def main() -> int:
