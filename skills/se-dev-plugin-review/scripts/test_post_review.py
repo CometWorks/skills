@@ -18,8 +18,8 @@ class PostReviewTests(unittest.TestCase):
         body = root / "comment.preview.md"
         review.write_text(json.dumps({
             "schema_version": 1,
-            "pr_url": "https://github.com/StarCpt/PluginHub/pull/1",
-            "hub_repo": "StarCpt/PluginHub",
+            "pr_url": "https://github.com/CometWorks/se1-pulsar-hub/pull/1",
+            "hub_repo": "CometWorks/se1-pulsar-hub",
             "pr_number": 1,
             "hub_head_sha": "a" * 40,
         }), encoding="utf-8")
@@ -32,7 +32,7 @@ class PostReviewTests(unittest.TestCase):
         stale_pr = {
             "head": {"sha": "b" * 40},
             "state": "open",
-            "html_url": "https://github.com/StarCpt/PluginHub/pull/1",
+            "html_url": "https://github.com/CometWorks/se1-pulsar-hub/pull/1",
         }
         with patch("post_review.gh_json", return_value=stale_pr):
             with self.assertRaises(ReviewError):
@@ -65,17 +65,17 @@ class PostReviewTests(unittest.TestCase):
             return {
                 "head": {"sha": "a" * 40},
                 "state": "open",
-                "html_url": "https://github.com/StarCpt/PluginHub/pull/1",
+                "html_url": "https://github.com/CometWorks/se1-pulsar-hub/pull/1",
             }
 
         comments = [{
             "user": {"login": "reviewer"},
             "body": "Exact preview\n",
-            "html_url": "https://github.com/StarCpt/PluginHub/pull/1#issuecomment-1",
+            "html_url": "https://github.com/CometWorks/se1-pulsar-hub/pull/1#issuecomment-1",
         }]
         with patch("post_review.gh_json", side_effect=api), patch("post_review.get_comments", return_value=comments):
             result = post_review(review, body)
-        self.assertEqual(result, "Already posted: https://github.com/StarCpt/PluginHub/pull/1#issuecomment-1")
+        self.assertEqual(result, "Already posted: https://github.com/CometWorks/se1-pulsar-hub/pull/1#issuecomment-1")
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from _review_common import ReviewError, gh_json, run
 
-SUPPORTED_HUBS = {"StarCpt/PluginHub", "CometWorks/magnetar-hub", "CometWorks/quasar-hub"}
+SUPPORTED_HUBS = {"CometWorks/se1-pulsar-hub", "CometWorks/magnetar-hub", "CometWorks/quasar-hub"}
 FORBIDDEN_PR_BODY_MARKERS = (
     "## verification gaps",
     "human manual security review and approval still required.",

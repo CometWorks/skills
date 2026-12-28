@@ -36,7 +36,7 @@ Read only the page the question needs:
 ## Key facts
 
 - Client plugins: [client-plugin-template](https://github.com/CometWorks/client-plugin-template), loaded by
-  [Pulsar](https://github.com/SpaceGT/Pulsar), listed on [PluginHub](https://github.com/StarCpt/PluginHub).
+  [Pulsar](https://github.com/SpaceGT/Pulsar), listed on [PluginHub](https://github.com/CometWorks/se1-pulsar-hub).
 - Client + server or server-only: [server-plugin-template](https://github.com/CometWorks/server-plugin-template),
   server part loaded by [Magnetar](https://github.com/CometWorks/magnetar), listed on
   [MagnetarHub](https://github.com/CometWorks/magnetar-hub).

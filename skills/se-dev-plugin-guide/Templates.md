@@ -2,7 +2,7 @@
 
 | Template | Pick it when | Loaded by | Hub |
 |---|---|---|---|
-| [client-plugin-template](https://github.com/CometWorks/client-plugin-template) | The plugin runs only in the game client. This is most plugins. | Pulsar | [PluginHub](https://github.com/StarCpt/PluginHub) |
+| [client-plugin-template](https://github.com/CometWorks/client-plugin-template) | The plugin runs only in the game client. This is most plugins. | Pulsar | [PluginHub](https://github.com/CometWorks/se1-pulsar-hub) |
 | [server-plugin-template](https://github.com/CometWorks/server-plugin-template) | The plugin needs a server-side companion (like Multigrid Projector) or runs only on the dedicated server. | Pulsar + Magnetar | PluginHub + [MagnetarHub](https://github.com/CometWorks/magnetar-hub) |
 | [quasar-plugin-template](https://github.com/CometWorks/quasar-plugin-template) | You extend the [Quasar](https://github.com/CometWorks/quasar) server control panel's web UI. | Quasar | [QuasarHub](https://github.com/CometWorks/quasar-hub) |
 

@@ -1,6 +1,6 @@
 ---
 name: se-dev-plugin-review
-description: Review a plugin PR in StarCpt/PluginHub, CometWorks/magnetar-hub, or CometWorks/quasar-hub. Deterministically derives the target repository and exact source commit range from the hub manifest, produces an evidence-backed review preview, and posts it after confirmation.
+description: Review a plugin PR in CometWorks/se1-pulsar-hub, CometWorks/magnetar-hub, or CometWorks/quasar-hub. Deterministically derives the target repository and exact source commit range from the hub manifest, produces an evidence-backed review preview, and posts it after confirmation.
 license: MIT
 ---
 
@@ -12,11 +12,11 @@ The preparation and posting scripts require Python 3.11+, Git, and authenticated
 
 Example:
 
-`Use se-dev-plugin-review on https://github.com/StarCpt/PluginHub/pull/123`
+`Use se-dev-plugin-review on https://github.com/CometWorks/se1-pulsar-hub/pull/123`
 
 ## Route by hub
 
-- `StarCpt/PluginHub` or `CometWorks/magnetar-hub`: read [PluginHub and MagnetarHub flow](PluginHubFlow.md), then run `scripts/prepare_plugin_review.py <PR-URL>`.
+- `CometWorks/se1-pulsar-hub` or `CometWorks/magnetar-hub`: read [PluginHub and MagnetarHub flow](PluginHubFlow.md), then run `scripts/prepare_plugin_review.py <PR-URL>`.
 - `CometWorks/quasar-hub`: read [QuasarHub flow](QuasarHubFlow.md), then run `scripts/prepare_quasar_review.py <PR-URL>`.
 - Reject lookalike or unsupported repositories.
 

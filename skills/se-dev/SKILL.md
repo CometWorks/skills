@@ -35,7 +35,7 @@ A plugin targets the **game client**, the **dedicated server**, or both (sharing
 | **Admin UI** | in-game config dialog | [Quasar](https://github.com/CometWorks/quasar) (remote control plane) | Torch WPF UI |
 | **Skill** | `se-dev-plugin` (`ClientPlugin`) | `se-dev-plugin` (`ServerPlugin`) + `se-dev-plugin-sdk` | `se-dev-torch` |
 
-- **[Pulsar](https://github.com/SpaceGT/Pulsar)** — plugin & mod loader for game client. Lists and loads plugins from **[PluginHub](https://github.com/StarCpt/PluginHub/)**. Compiles client plugins from source on player's machine.
+- **[Pulsar](https://github.com/SpaceGT/Pulsar)** — plugin & mod loader for game client. Lists and loads plugins from **[PluginHub](https://github.com/CometWorks/se1-pulsar-hub/)**. Compiles client plugins from source on player's machine.
 - **[Magnetar](https://magnetar.se)** — plugin loader for dedicated server (hard fork of Pulsar). Lists and loads server plugins from **[MagnetarHub](https://github.com/CometWorks/magnetar-hub)**. Server plugins declare their configuration through Magnetar's **PluginSdk**.
 - **[Quasar](https://github.com/CometWorks/quasar)** — control plane with Web UI to manage Magnetar instances. Lists Magnetar-compatible server plugins from MagnetarHub and lets admins configure them remotely; configuration UI is the layout each plugin declares via PluginSdk.
 - **[Torch](https://torchapi.com/)** — older, separate dedicated-server host with its own plugin model. **Torch plugins not compatible with Magnetar and vice versa.** Covered only by `se-dev-torch` / `se-dev-torch-book` skills, kept for maintaining existing Torch plugins.
