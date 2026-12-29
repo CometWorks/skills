@@ -11,7 +11,8 @@ folder there:
 | Interim | SE1 on .NET 10 (Windows and Linux) | `Interim.exe`, `Interim.bin` on Linux | `Interim\` if that folder exists, otherwise `Legacy\` |
 | Modern | SE2 | `Modern.exe`, `Modern.bin` | `Modern\` |
 
-Pulsar's log is `info.log` in the data folder; on Windows the game's own log is in `%AppData%\SpaceEngineers`. Create an
+Pulsar 2.5 stores `sources.xml`, `Profiles/`, `Plugins/<hash>/` and `info.log` in the data folder.
+On Windows the game's own log is in `%AppData%\SpaceEngineers`. Create an
 empty `Interim` folder next to `Legacy` to give the .NET 10 flavor its own profiles and plugin cache, so you
 can test both flavors without one overwriting the other. A Pulsar update wipes the install folder except the
 data folders, so keep nothing else there.
@@ -39,9 +40,10 @@ A **Debug** build has symbols with embedded source: attach your IDE's debugger t
 `Interim.exe` and set breakpoints in your plugin and in most of the game. A **Release** build is exactly
 what players get. New dev folders default to Debug, so switch to Release before your final test.
 
-Pulsar compiles only the `.cs` files: the tracked and untracked but not ignored files under
-`SourceDirectories`. It never runs MSBuild, so a project that builds in the IDE can still fail here. That
-is why this test matters.
+By default, Pulsar compiles the tracked and untracked `.cs` files under `SourceDirectories`,
+skipping ignored files. This bypasses MSBuild, so test the plugin in Pulsar even if the IDE build
+passes. A manifest can request a project build with `DotNetBuild`. That requires
+`AllowDotNetBuilds` in Pulsar's `config.xml`.
 
 ## Way 2: deploy the DLL from the IDE
 

@@ -1,6 +1,6 @@
 # FAQ
 
-**Which C# version can I use?** C# 14; Pulsar compiles with it. Set `LangVersion` to `latestMinor` or 14.
+**Which C# version can I use?** Pulsar 2.5 compiles plugin sources with C# 15. Use syntax that your local SDK also supports.
 Mods are limited to C# 7.3 and PB scripts to C# 6, because the game compiles those itself.
 
 **Can I use NuGet packages?** Yes, declared in `NuGetReferences`. For the Legacy flavor they need
