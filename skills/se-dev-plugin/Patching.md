@@ -3,7 +3,7 @@
 ## Overview
 
 - The patching library used is Harmony (HarmonyLib)
-- The HarmonyLib version should match Pulsar's version (currently 2.4.2)
+- Match the `Lib.Harmony` package in Pulsar's `Shared/Shared.csproj`. Pulsar 2.5 uses `3.0.0-rc.11`.
 - Harmony allows changing IL code at runtime after game assemblies are loaded
 - Patches are applied when loading the game
 

@@ -40,8 +40,8 @@ Read only the page the question needs:
 - Client + server or server-only: [server-plugin-template](https://github.com/CometWorks/server-plugin-template),
   server part loaded by [Magnetar](https://github.com/CometWorks/magnetar), listed on
   [MagnetarHub](https://github.com/CometWorks/magnetar-hub).
-- Players' PCs compile the plugin from its GitHub source at the manifest's `Commit`, with Roslyn and no
-  MSBuild. Test the Release build through a Pulsar development folder before every release.
+- Players' PCs compile the plugin from its GitHub source at the manifest's `Commit`, with Roslyn by
+  default. Project builds require `DotNetBuild` and the user's `AllowDotNetBuilds` setting. Test the Release build through a Pulsar development folder before every release.
 - Never publish decompiled game or server code.
 - Questions the guide doesn't answer: the [Pulsar Discord](https://discord.gg/z8ZczP2YZY).
 

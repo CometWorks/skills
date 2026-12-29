@@ -15,7 +15,7 @@ Plugins change the game by patching its methods at runtime with [Harmony](https:
   assemblies in `GameAssembliesToPublicize.cs`. Pulsar publicizes the same assemblies when it compiles your
   plugin. Without it use Harmony's `AccessTools`.
 - Use a unique Harmony ID and never call `UnpatchAll()`: it removes other plugins' patches too.
-- Pulsar ships Harmony 2.4.2; don't bundle your own.
+- Pulsar 2.5 ships `Lib.Harmony` `3.0.0-rc.11`. Use that version for local builds and leave Harmony out of the plugin manifest.
 - The server template's `[EnsureCode("hash")]` attribute checks that a patched method's code hasn't changed
   since you wrote the patch, so a game update disables the patch instead of crashing the game.
 
