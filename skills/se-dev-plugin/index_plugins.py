@@ -1126,8 +1126,8 @@ def find_local_plugins(plugin_sources_dir: Path) -> List[Dict]:
                     "path": str(item)
                 }
 
-                # Match the source folder to a registry entry (PluginHub or
-                # MagnetarHub) by repo name, so the id/name are meaningful.
+                # Match the source folder to a registry entry (Pulsar Hub or
+                # Magnetar Hub) by repo name, so the id/name are meaningful.
                 match = registry_by_repo.get(item.name)
                 if match:
                     repo_ref, friendly = match
@@ -1345,7 +1345,7 @@ class PluginCodeIndexer:
     def write_indices(self, output_dir: Path, plugins: List[Dict]):
         output_dir.mkdir(parents=True, exist_ok=True)
 
-        # Also get available plugins from PluginHub
+        # Also get available plugins from Pulsar Hub
         available = get_available_plugins()
 
         PLUGIN_LIST_FILE.parent.mkdir(parents=True, exist_ok=True)

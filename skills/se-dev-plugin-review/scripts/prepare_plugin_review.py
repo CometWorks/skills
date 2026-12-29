@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare a PluginHub or MagnetarHub review from its PR URL."""
+"""Prepare a Pulsar Hub or Magnetar Hub review from its PR URL."""
 
 import argparse
 from pathlib import Path
@@ -12,7 +12,7 @@ HUBS = {"CometWorks/se1-pulsar-hub", "CometWorks/magnetar-hub"}
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pr_url", help="PluginHub or MagnetarHub GitHub PR URL")
+    parser.add_argument("pr_url", help="Pulsar Hub or Magnetar Hub GitHub PR URL")
     parser.add_argument("--output", type=Path, help="Review artifact directory")
     args = parser.parse_args()
     return prepare(args.pr_url, args.output, HUBS, "pulsar_magnetar")

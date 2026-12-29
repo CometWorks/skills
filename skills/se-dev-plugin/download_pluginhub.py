@@ -1,7 +1,7 @@
 """
-Clone or update the PluginHub registry under the skill's Data folder.
+Clone or update the Pulsar Hub registry under the skill's Data folder.
 
-The PluginHub repository is cloned with git so it can be updated cheaply with
+The Pulsar Hub repository is cloned with git so it can be updated cheaply with
 git pull on subsequent runs. The clone lives in the skill profile folder
 (Data/PluginHub) rather than the skill folder itself.
 """
@@ -51,9 +51,9 @@ def main() -> int:
 
     if (PLUGINHUB_DIR / ".git").exists():
         if _is_up_to_date(PLUGINHUB_DIR):
-            print(f"PluginHub registry is up to date at {PLUGINHUB_DIR}.")
+            print(f"Pulsar Hub registry is up to date at {PLUGINHUB_DIR}.")
             return 0
-        print(f"Updating PluginHub registry in {PLUGINHUB_DIR}...")
+        print(f"Updating Pulsar Hub registry in {PLUGINHUB_DIR}...")
         rc = _run_git(["pull", "--ff-only"], cwd=PLUGINHUB_DIR)
         if rc != 0:
             print("git pull failed", file=sys.stderr)
@@ -69,7 +69,7 @@ def main() -> int:
             return rc
         return 0
 
-    print(f"Cloning PluginHub registry into {PLUGINHUB_DIR}...")
+    print(f"Cloning Pulsar Hub registry into {PLUGINHUB_DIR}...")
     rc = _run_git(["clone", "--depth", "1", REPO_URL, str(PLUGINHUB_DIR)])
     if rc != 0:
         print("git clone failed", file=sys.stderr)

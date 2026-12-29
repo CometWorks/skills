@@ -11,7 +11,7 @@ The same steps are on the web at https://cometworks.github.io/improve-plugin/.
    The tests in step 7 are built from it.
 3. Fork the plugin's repository on GitHub and clone your fork. The fork lets you open a pull request later.
    The hub manifest names the plugin's repository, for example the plugin's XML file in the `Plugins`
-   folder of [PluginHub](https://github.com/CometWorks/se1-pulsar-hub).
+   folder of [Pulsar Hub](https://github.com/CometWorks/se1-pulsar-hub).
 4. Install the development skills into the agent: `npx skills add CometWorks/skills`. See
    [CometWorks/skills](https://github.com/CometWorks/skills) for other agents and a manual install.
 5. Prepare the `se-dev-game-code` skill by running `prepare.sh` (Linux) or `Prepare.bat` (Windows) in its

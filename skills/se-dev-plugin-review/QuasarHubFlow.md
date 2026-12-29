@@ -1,4 +1,4 @@
-# QuasarHub Flow
+# Quasar Hub Flow
 
 Use this flow only for PRs in `CometWorks/quasar-hub`. Quasar plugins are trusted UI/server-management extensions inside the Quasar process, not Pulsar or Magnetar game plugins.
 

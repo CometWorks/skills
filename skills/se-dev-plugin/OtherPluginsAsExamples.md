@@ -1,6 +1,6 @@
 # Looking at Other Plugins as Examples
 
-Look into the source code of any other plugin registered on the `PluginHub` as examples, all open source.
+Look into the source code of any other plugin registered on the `Pulsar Hub` as examples, all open source.
 
 ## Finding and Downloading Plugins
 
@@ -52,7 +52,7 @@ Find the right plugins to look into by searching in the XML files in the `Data/P
 They have `FriendlyName` and `Description` which should be enough to identify what they are about in most cases.
 The `DotNetCompat` plugin is special (internal plugin), only use it if you want good examples for preloader patches.
 
-Each XML file corresponds to a plugin registered on the PluginHub. The `<RepoId>` (or if not present,
+Each XML file corresponds to a plugin registered on the Pulsar Hub. The `<RepoId>` (or if not present,
 then the `Id`) field tells you the GitHub repository ID of the plugin. 
 
 ## Plugin Storage
@@ -68,11 +68,11 @@ commit the registry pins. `Data` links to the per-user skill data folder (`~/.se
 $ uv run list_plugins.py --search "camera"
 Found 2 plugins (0 available locally)
 
-[REMOTE] [PluginHub] Camera Panning
+[REMOTE] [Pulsar Hub] Camera Panning
   ID: avaness/CameraPanning
   Author: avaness
 
-[REMOTE] [PluginHub] Free Camera
+[REMOTE] [Pulsar Hub] Free Camera
   ID: carlosmaid/FreeCameraPlus
   Author: carlosmaid
 
@@ -85,11 +85,11 @@ $ uv run download_plugin_source.py "Camera Panning"
 $ uv run list_plugins.py --search "tool"
 Found 3 plugins (0 available locally)
 
-[REMOTE] [PluginHub] Tool Switcher
+[REMOTE] [Pulsar Hub] Tool Switcher
   ID: austinvaness/ToolSwitcherPlugin
   Author: austinvaness
 
-[REMOTE] [PluginHub] Server Tools
+[REMOTE] [Pulsar Hub] Server Tools
   ID: rexxar-tc/ServerTools
   Author: Rexxar
 

@@ -1,8 +1,8 @@
 """
-Clone or update the MagnetarHub registry under the skill's Data folder.
+Clone or update the Magnetar Hub registry under the skill's Data folder.
 
-MagnetarHub is the server-plugin registry loaded by Magnetar (the server-side
-counterpart to PluginHub). It uses the same GitHubPlugin XML schema, except the
+Magnetar Hub is the server-plugin registry loaded by Magnetar (the server-side
+counterpart to Pulsar Hub). It uses the same GitHubPlugin XML schema, except the
 GitHub repository is named in <RepoId> while <Id> holds a GUID.
 
 The repository is cloned with git so it can be updated cheaply with git pull on
@@ -56,7 +56,7 @@ def _is_up_to_date(repo) -> bool:
 
 def main() -> int:
     if os.environ.get("SE_MAGNETARHUB", "").strip() == "0":
-        print("SE_MAGNETARHUB=0 set; skipping MagnetarHub registry.")
+        print("SE_MAGNETARHUB=0 set; skipping Magnetar Hub registry.")
         return 0
 
     repo_url = os.environ.get("SE_MAGNETARHUB_URL", "").strip() or DEFAULT_REPO_URL
@@ -65,9 +65,9 @@ def main() -> int:
 
     if (MAGNETARHUB_DIR / ".git").exists():
         if _is_up_to_date(MAGNETARHUB_DIR):
-            print(f"MagnetarHub registry is up to date at {MAGNETARHUB_DIR}.")
+            print(f"Magnetar Hub registry is up to date at {MAGNETARHUB_DIR}.")
             return 0
-        print(f"Updating MagnetarHub registry in {MAGNETARHUB_DIR}...")
+        print(f"Updating Magnetar Hub registry in {MAGNETARHUB_DIR}...")
         rc = _run_git(["pull", "--ff-only"], cwd=MAGNETARHUB_DIR)
         if rc != 0:
             print("git pull failed", file=sys.stderr)
@@ -83,7 +83,7 @@ def main() -> int:
             return rc
         return 0
 
-    print(f"Cloning MagnetarHub registry into {MAGNETARHUB_DIR}...")
+    print(f"Cloning Magnetar Hub registry into {MAGNETARHUB_DIR}...")
     rc = _run_git(["clone", "--depth", "1", repo_url, str(MAGNETARHUB_DIR)])
     if rc != 0:
         print("git clone failed", file=sys.stderr)

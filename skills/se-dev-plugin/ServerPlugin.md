@@ -13,7 +13,7 @@ Building the project:
 - On Windows both targets build for `net48` and `net10.0`; on Linux only for `net10.0`. `LangVersion` is `14`.
 - Deployment is opt-in: a plain build deploys nothing. Each project has a `DeployPlugin` MSBuild target that runs after a successful build only if its loader folder (`Pulsar` for the client, `MagnetarData` for the server) is set in `Directory.Build.props.user` or passed with `-p:`. There are no `Deploy.bat` / `Deploy.sh` scripts. Prefer loading the working copy through a loader development folder (Sources button, `-sources` option): a deployed DLL shows up as a separate local plugin and can shadow the published one.
   - Client: into Pulsar's `Local` plugin folder — `<Pulsar>/Legacy/Local/<PluginName>/` for the `net48` build, `<Pulsar>/Interim/Local/<PluginName>/` for the `net10.0` build (falling back to `Legacy` when `Interim` does not exist). Copied as `plugin.dll`, `plugin.pdb` and `plugin.xml`.
-  - Server: into `<MagnetarData>/Local`, Magnetar's `Local` folder inside its **config** folder, which is `<Magnetar>/Magnetar` (shared by both launchers) unless the launcher runs with `-useHome` or `-config`. Only the `net10.0` build is deployed. Magnetar scans `Local` recursively and identifies a plugin by its DLL file name, so the files are deployed flat: `<AssemblyName>.dll`, `<AssemblyName>.pdb` and the MagnetarHub registration XML as `<AssemblyName>.dll.xml`.
+  - Server: into `<MagnetarData>/Local`, Magnetar's `Local` folder inside its **config** folder, which is `<Magnetar>/Magnetar` (shared by both launchers) unless the launcher runs with `-useHome` or `-config`. Only the `net10.0` build is deployed. Magnetar scans `Local` recursively and identifies a plugin by its DLL file name, so the files are deployed flat: `<AssemblyName>.dll`, `<AssemblyName>.pdb` and the Magnetar Hub registration XML as `<AssemblyName>.dll.xml`.
 - Folder paths are declared empty in `Directory.Build.props`, overridable in the uncommitted `Directory.Build.props.user` at the repository root (written by `setup.py`). `Bin64`, `Dedicated64` and `Magnetar` are auto-detected, `Pulsar` and `MagnetarData` never are:
   - `Bin64`: folder containing `SpaceEngineers.exe`
   - `Dedicated64`: folder containing `SpaceEngineersDedicated.exe`
@@ -22,7 +22,7 @@ Building the project:
   - `MagnetarData`: Magnetar config folder the server plugin is deployed into (the one holding `Local`, `Sources`, `Profiles`, usually `<Magnetar>/Magnetar`; empty = no deployment)
   - The build fails with a clear message if `Bin64`, `Dedicated64` or `PluginSdk.dll` cannot be resolved, and only warns if a loader folder is set but missing.
 - The plugin version lives in `Version.Build.props` (committed, imported by `Directory.Build.props`).
-- In production Magnetar compiles server plugins from source at the commit their [MagnetarHub](https://github.com/CometWorks/magnetar-hub) registration pins, the same way Pulsar compiles client plugins. See the [`se-dev-plugin-guide`](../se-dev-plugin-guide/SKILL.md) skill for the publishing workflow.
+- In production Magnetar compiles server plugins from source at the commit their [Magnetar Hub](https://github.com/CometWorks/magnetar-hub) registration pins, the same way Pulsar compiles client plugins. See the [`se-dev-plugin-guide`](../se-dev-plugin-guide/SKILL.md) skill for the publishing workflow.
 
 Runtime patching:
 - Use Harmony for all patches. Client and server code can be patched same way, most classes and methods available on both. Some methods run (used) only on client, some only on server, but most used on both server and client.
@@ -53,7 +53,7 @@ Folder structure of a client-server (multi-targeted) plugin:
 - `ClientPlugin/Settings`: Reusable configuration dialog components. See `Config.cs` in project directory for usage examples.
 - `ServerPlugin`: Server target, loaded by Magnetar. Code specific to dedicated server goes here (`Plugin.cs`).
 - `ServerPlugin/Patches`: Harmony patches that apply only to the dedicated server.
-- Repository root: `setup.py` (one-time project setup and rename), `PluginTemplateClient.xml` and `PluginTemplateServer.xml` (PluginHub and MagnetarHub registrations, renamed by `setup.py`), `Directory.Build.props`, `Version.Build.props`, `Clean.bat` / `clean.sh`, the `.sln` file.
+- Repository root: `setup.py` (one-time project setup and rename), `PluginTemplateClient.xml` and `PluginTemplateServer.xml` (Pulsar Hub and Magnetar Hub registrations, renamed by `setup.py`), `Directory.Build.props`, `Version.Build.props`, `Clean.bat` / `clean.sh`, the `.sln` file.
 
 Conditional compilation for specific targets:
 - `ClientPlugin` defines `PULSAR`

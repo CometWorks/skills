@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-List Plugins from the configured registries (PluginHub + MagnetarHub)
+List Plugins from the configured registries (Pulsar Hub + Magnetar Hub)
 
 Lists all available plugins from every configured registry, tagged by registry
 and showing which ones have their source code downloaded locally.
@@ -30,9 +30,9 @@ from plugin_paths import (
 
 def _registry_label(plugins_dir: Path) -> str:
     if plugins_dir == PLUGINS_DIR:
-        return "PluginHub"
+        return "Pulsar Hub"
     if plugins_dir == MAGNETAR_PLUGINS_DIR:
-        return "MagnetarHub"
+        return "Magnetar Hub"
     return "custom"
 
 
@@ -62,7 +62,7 @@ def parse_plugin_xml(xml_file: Path) -> dict:
         if id_elem is not None and id_elem.text:
             plugin_info["id"] = id_elem.text.strip()
 
-        # GitHub "Owner/Repo": <RepoId> (MagnetarHub) or <Id> (PluginHub).
+        # GitHub "Owner/Repo": <RepoId> (Magnetar Hub) or <Id> (Pulsar Hub).
         plugin_info["repo"] = plugin_repo_ref(root)
 
         name_elem = root.find("FriendlyName")
@@ -104,7 +104,7 @@ def parse_plugin_xml(xml_file: Path) -> dict:
 
 
 def load_all_plugins() -> list:
-    """Load all plugins from every configured registry (PluginHub, MagnetarHub)."""
+    """Load all plugins from every configured registry (Pulsar Hub, Magnetar Hub)."""
     registry_dirs = registry_plugin_dirs()
     if not registry_dirs:
         print("No plugin registry found.", file=sys.stderr)
@@ -140,7 +140,7 @@ def load_all_plugins() -> list:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="List plugins from PluginHub and MagnetarHub")
+    parser = argparse.ArgumentParser(description="List plugins from Pulsar Hub and Magnetar Hub")
     parser.add_argument("--local", action="store_true", help="Show only locally available plugins")
     parser.add_argument("--remote", action="store_true", help="Show only plugins not downloaded locally")
     parser.add_argument("--search", "-s", type=str, help="Search plugins by name or description")

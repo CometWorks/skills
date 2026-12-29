@@ -137,7 +137,7 @@ Each skill searches different code:
 |---------------|--------------|
 | Dedicated server classes (MyCubeBlock, MyEntity, etc.) | `se-dev-server-code` |
 | Mod code examples from Steam Workshop | `se-dev-mod` |
-| Plugin code from PluginHub | `se-dev-plugin` |
+| Plugin code from Pulsar Hub | `se-dev-plugin` |
 | PB script examples from Workshop | `se-dev-script` |
 
 If looking for examples of how others use game APIs, use `se-dev-mod` or `se-dev-script`.

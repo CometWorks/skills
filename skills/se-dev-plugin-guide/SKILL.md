@@ -1,6 +1,6 @@
 ---
 name: se-dev-plugin-guide
-description: Developer guide for Space Engineers 1 plugins - which template to pick (client, client+server, Quasar), where to learn the game's internals, patching basics, testing locally with Pulsar/Magnetar, how players' PCs differ, filling the hub manifest XML, submitting to PluginHub/MagnetarHub/QuasarHub, and developing with AI coding agents. Use it to answer a plugin developer's process questions or to take a plugin from template to hub release.
+description: Developer guide for Space Engineers 1 plugins - which template to pick (client, client+server, Quasar), where to learn the game's internals, patching basics, testing locally with Pulsar/Magnetar, how players' PCs differ, filling the hub manifest XML, submitting to Pulsar Hub, Magnetar Hub or Quasar Hub, and developing with AI coding agents. Use it to answer a plugin developer's process questions or to take a plugin from template to hub release.
 license: MIT
 allowed-tools: Read
 ---
@@ -28,7 +28,7 @@ Read only the page the question needs:
 | Pulsar paths and options, dev folders, DLL deploy, profiles, debugging, Magnetar, Linux | [LocalTesting.md](LocalTesting.md) |
 | Why it works locally but fails for players | [LocalVsPlayers.md](LocalVsPlayers.md) |
 | The hub manifest XML, field by field | [Manifest.md](Manifest.md) |
-| Submitting to PluginHub, MagnetarHub, QuasarHub; updates; registering a Workshop mod | [Submitting.md](Submitting.md) |
+| Submitting to Pulsar Hub, Magnetar Hub, Quasar Hub; updates; registering a Workshop mod | [Submitting.md](Submitting.md) |
 | Using coding agents and these skills | [AiAgents.md](AiAgents.md) |
 | Extending someone else's plugin (e.g. new hardware) with a coding agent: fork, dev folder, remote plugin for testers, PR | [ImproveExistingPlugin.md](ImproveExistingPlugin.md) |
 | C# version, NuGet, data files, Linux | [FAQ.md](FAQ.md) |
@@ -36,10 +36,10 @@ Read only the page the question needs:
 ## Key facts
 
 - Client plugins: [client-plugin-template](https://github.com/CometWorks/client-plugin-template), loaded by
-  [Pulsar](https://github.com/SpaceGT/Pulsar), listed on [PluginHub](https://github.com/CometWorks/se1-pulsar-hub).
+  [Pulsar](https://github.com/SpaceGT/Pulsar), listed on [Pulsar Hub](https://github.com/CometWorks/se1-pulsar-hub).
 - Client + server or server-only: [server-plugin-template](https://github.com/CometWorks/server-plugin-template),
   server part loaded by [Magnetar](https://github.com/CometWorks/magnetar), listed on
-  [MagnetarHub](https://github.com/CometWorks/magnetar-hub).
+  [Magnetar Hub](https://github.com/CometWorks/magnetar-hub).
 - Players' PCs compile the plugin from its GitHub source at the manifest's `Commit`, with Roslyn and no
   MSBuild. Test the Release build through a Pulsar development folder before every release.
 - Never publish decompiled game or server code.

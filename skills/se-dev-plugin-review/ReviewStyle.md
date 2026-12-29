@@ -1,12 +1,12 @@
 # Review Style and Evidence Provenance
 
-Use the evidence-led review style established by Viktor Ferenczi's PluginHub reviews. These are style and provenance exemplars, not reusable conclusions:
+Use the evidence-led review style established by Viktor Ferenczi's Pulsar Hub reviews. These are style and provenance exemplars, not reusable conclusions:
 
-- [PluginHub #190 review](https://github.com/CometWorks/se1-pulsar-hub/pull/190#pullrequestreview-5148515134): new-plugin manifest, security, loader compilation, decompiled-game verification, and cross-plugin compatibility.
-- [PluginHub #175 review](https://github.com/CometWorks/se1-pulsar-hub/pull/175#pullrequestreview-5123575330): repository reachability, network/privacy disclosure, dependency licensing, performance, and maintainer questions.
-- [PluginHub #177 initial review](https://github.com/CometWorks/se1-pulsar-hub/pull/177#pullrequestreview-5123542554): multiple manifests, native-binary authentication, current-loader behavior, upstream source licensing, and per-plugin recommendations.
-- [PluginHub #177 re-review](https://github.com/CometWorks/se1-pulsar-hub/pull/177#pullrequestreview-5127408225): fresh pins, prior-finding disposition, asset re-verification, and explicit runtime-test gaps.
-- [PluginHub #187 bump review](https://github.com/CometWorks/se1-pulsar-hub/pull/187#pullrequestreview-5127210828): exact old/new range, delta size, preservation of prior security conditions, loader-real compilation, and non-blocking residual risks.
+- [Pulsar Hub #190 review](https://github.com/CometWorks/se1-pulsar-hub/pull/190#pullrequestreview-5148515134): new-plugin manifest, security, loader compilation, decompiled-game verification, and cross-plugin compatibility.
+- [Pulsar Hub #175 review](https://github.com/CometWorks/se1-pulsar-hub/pull/175#pullrequestreview-5123575330): repository reachability, network/privacy disclosure, dependency licensing, performance, and maintainer questions.
+- [Pulsar Hub #177 initial review](https://github.com/CometWorks/se1-pulsar-hub/pull/177#pullrequestreview-5123542554): multiple manifests, native-binary authentication, current-loader behavior, upstream source licensing, and per-plugin recommendations.
+- [Pulsar Hub #177 re-review](https://github.com/CometWorks/se1-pulsar-hub/pull/177#pullrequestreview-5127408225): fresh pins, prior-finding disposition, asset re-verification, and explicit runtime-test gaps.
+- [Pulsar Hub #187 bump review](https://github.com/CometWorks/se1-pulsar-hub/pull/187#pullrequestreview-5127210828): exact old/new range, delta size, preservation of prior security conditions, loader-real compilation, and non-blocking residual risks.
 
 Do not impersonate Viktor, attribute the review to him, or copy his conclusions. Reproduce the evidentiary standard and readable structure using facts independently verified for the current PR.
 
