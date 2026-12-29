@@ -68,15 +68,15 @@ if %ERRORLEVEL% NEQ 0 (
 REM 7. Create the Sources subfolder for plugin clones
 if not exist Data\Sources mkdir Data\Sources
 
-REM 8. Clone or update the PluginHub registry under the Data folder
-echo Updating PluginHub registry
+REM 8. Clone or update the Pulsar Hub registry under the Data folder
+echo Updating Pulsar Hub registry
 uv run python -u download_pluginhub.py
 if %ERRORLEVEL% NEQ 0 goto failed
 
-REM 8b. Clone or update the MagnetarHub registry (optional; continue on failure)
-echo Updating MagnetarHub registry
+REM 8b. Clone or update the Magnetar Hub registry (optional; continue on failure)
+echo Updating Magnetar Hub registry
 uv run python -u download_magnetarhub.py
-if %ERRORLEVEL% NEQ 0 echo WARNING: MagnetarHub registry update failed; continuing without it
+if %ERRORLEVEL% NEQ 0 echo WARNING: Magnetar Hub registry update failed; continuing without it
 
 REM 9. Index plugin code (skipped quickly if no sources cloned yet)
 echo Indexing plugin code (skipped if no sources cloned yet)

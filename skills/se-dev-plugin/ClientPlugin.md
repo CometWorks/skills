@@ -33,7 +33,7 @@ Folder structure of a client-only plugin:
 - `ClientPlugin/Tools`: Utility code for transpiler and preloader patches, IL hashing, publicizer support and access-check helpers.
 - `ClientPlugin/Patches`: Use this folder and namespace to host Harmony patches. Ships with the two example patches and their IL dumps.
 - `ClientPlugin/Preloader.cs`: Preloader (pre-JIT) patching entry point, disabled by default. Enable it by uncommenting `#define HAS_PRELOADER_PATCHES` at the top of the file. See [PreloaderPatching.md](PreloaderPatching.md).
-- Repository root: `setup.py` (one-time project setup and rename), `ClientPluginTemplate.xml` (PluginHub registration, renamed by `setup.py`), `Directory.Build.props`, `Version.Build.props`, `Clean.bat` / `clean.sh`, the `.sln` file.
+- Repository root: `setup.py` (one-time project setup and rename), `ClientPluginTemplate.xml` (Pulsar Hub registration, renamed by `setup.py`), `Directory.Build.props`, `Version.Build.props`, `Clean.bat` / `clean.sh`, the `.sln` file.
 
 References:
 - [Client plugin template](https://github.com/CometWorks/client-plugin-template) Template repository to start new project.

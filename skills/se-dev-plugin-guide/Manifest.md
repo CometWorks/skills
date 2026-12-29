@@ -2,7 +2,7 @@
 
 The manifest tells the hub and Pulsar where your code is and how to build it. The template ships it in the
 repository root, renamed by `setup.py` (the server template ships one for each hub). The same format serves
-PluginHub and MagnetarHub; QuasarHub has its own.
+Pulsar Hub and Magnetar Hub; Quasar Hub has its own.
 
 ```xml
 <?xml version="1.0"?>
@@ -47,6 +47,6 @@ Older templates and samples show an `<AssetFolder>` element, a NuGet `<Config>` 
 `NETFramework`/`NETCoreApp` runtime names. Current Pulsar ignores or doesn't match these; use the forms
 above.
 
-For a server plugin on MagnetarHub, `SourceDirectories` lists `ServerPlugin` and `Shared`. A QuasarHub
+For a server plugin on Magnetar Hub, `SourceDirectories` lists `ServerPlugin` and `Shared`. A Quasar Hub
 manifest names the project to build (`ProjectPath`), the `quasar-plugin.json` package manifest and the
 supported Quasar versions; copy `quasar-hub.xml` from the Quasar template.

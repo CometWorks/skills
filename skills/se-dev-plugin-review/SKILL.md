@@ -16,8 +16,8 @@ Example:
 
 ## Route by hub
 
-- `CometWorks/se1-pulsar-hub` or `CometWorks/magnetar-hub`: read [PluginHub and MagnetarHub flow](PluginHubFlow.md), then run `scripts/prepare_plugin_review.py <PR-URL>`.
-- `CometWorks/quasar-hub`: read [QuasarHub flow](QuasarHubFlow.md), then run `scripts/prepare_quasar_review.py <PR-URL>`.
+- `CometWorks/se1-pulsar-hub` or `CometWorks/magnetar-hub`: read [Pulsar Hub and Magnetar Hub flow](PluginHubFlow.md), then run `scripts/prepare_plugin_review.py <PR-URL>`.
+- `CometWorks/quasar-hub`: read [Quasar Hub flow](QuasarHubFlow.md), then run `scripts/prepare_quasar_review.py <PR-URL>`.
 - Reject lookalike or unsupported repositories.
 
 Both scripts save exact hub metadata, base/head manifests, resolved source SHAs, a pinned source checkout, and either a direct version diff or full-tree inventory under `~/.se-dev/reviews/` by default. Treat `review.json` as authoritative routing data; do not infer or rewrite its repository, review type, or SHA range.

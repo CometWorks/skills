@@ -115,7 +115,7 @@ def parse_manifest(data: bytes, label: str) -> dict[str, object]:
     def values(path: str) -> list[str]:
         return [element.text.strip() for element in root.findall(path) if element.text and element.text.strip()]
 
-    # Legacy PluginHub manifests have no <RepoId>; their <Id> is Owner/Repo (same rule as plugin_repo_ref).
+    # Legacy Pulsar Hub manifests have no <RepoId>; their <Id> is Owner/Repo (same rule as plugin_repo_ref).
     plugin_id = text("Id")
     repo_id = text("RepoId") or (plugin_id if plugin_id and REPO_ID.fullmatch(plugin_id) else None)
 
@@ -170,7 +170,7 @@ def validate_manifest(manifest: dict[str, object], review_family: str, path: str
     if manifest.get("plugin_kind") != "QuasarUiPlugin":
         raise ReviewError(f"Invalid PluginKind in {path}; expected QuasarUiPlugin")
     if not manifest.get("project_path") or not manifest.get("package_manifest"):
-        raise ReviewError(f"QuasarHub manifest {path} requires ProjectPath and PackageManifest")
+        raise ReviewError(f"Quasar Hub manifest {path} requires ProjectPath and PackageManifest")
 
 
 def classify(paths: list[str]) -> dict[str, list[str]]:

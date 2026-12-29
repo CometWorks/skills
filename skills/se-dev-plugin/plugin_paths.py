@@ -6,11 +6,11 @@ The link is created by Prepare.bat / prepare.sh and points at the per-user
 persistent skill data directory.
 
 Two plugin registries are supported and searched together:
-  - PluginHub   (client plugins, loaded by Pulsar)   -> Data/PluginHub/Plugins
-  - MagnetarHub (server plugins, loaded by Magnetar)  -> Data/MagnetarHub/Plugins
+  - Pulsar Hub   (client plugins, loaded by Pulsar)   -> Data/PluginHub/Plugins
+  - Magnetar Hub (server plugins, loaded by Magnetar)  -> Data/MagnetarHub/Plugins
 
-Both use the same GitHubPlugin XML schema. Older PluginHub entries put
-"Owner/Repo" in <Id>; MagnetarHub and newer PluginHub entries put a GUID in <Id>
+Both use the same GitHubPlugin XML schema. Older Pulsar Hub entries put
+"Owner/Repo" in <Id>; Magnetar Hub and newer Pulsar Hub entries put a GUID in <Id>
 and the "Owner/Repo" in <RepoId>. Use
 plugin_repo_ref() to get the clone reference regardless of which registry an
 entry came from.
@@ -41,7 +41,7 @@ def registry_plugin_dirs(existing_only: bool = True):
     Order: an optional extra registry from the SE_PLUGIN_REGISTRY_DIR
     environment variable (point it at a registry root containing a 'Plugins'
     subfolder, or directly at a folder of *.xml files), then the cloned
-    PluginHub and MagnetarHub registries. Duplicates are removed. When
+    Pulsar Hub and Magnetar Hub registries. Duplicates are removed. When
     existing_only is True (default) only directories that exist are returned.
     """
     dirs = []
@@ -77,8 +77,8 @@ def iter_registry_xml():
 def plugin_repo_ref(root: ET.Element) -> str:
     """Return the GitHub 'Owner/Repo' reference for a plugin XML root element.
 
-    Prefers <RepoId> (MagnetarHub style, where <Id> is a GUID) and falls back
-    to <Id> (PluginHub style, where <Id> itself is 'Owner/Repo'). Returns an
+    Prefers <RepoId> (Magnetar Hub style, where <Id> is a GUID) and falls back
+    to <Id> (Pulsar Hub style, where <Id> itself is 'Owner/Repo'). Returns an
     empty string when neither is present.
     """
     for tag in ("RepoId", "Id"):

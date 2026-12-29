@@ -1,6 +1,6 @@
 ---
 name: se-dev-plugin
-description: Plugin development for Space Engineers version 1. Search plugin code from PluginHub (client) and MagnetarHub (server) for examples and patterns.
+description: Plugin development for Space Engineers version 1. Search plugin code from Pulsar Hub (client) and Magnetar Hub (server) for examples and patterns.
 license: MIT
 allowed-tools: Read, Bash(*Prepare.bat*), Bash(*prepare.sh*), Bash(*Clean.bat*), Bash(*clean.sh*), Bash(*dotnet build*), Bash(*dotnet clean*), Bash(*uv run search_plugins.py *), Bash(*uv run index_plugins.py*), Bash(*uv run test_index_plugins.py*), Bash(*uv run list_plugins.py*), Bash(*uv run download_plugin_source.py *), Bash(*uv run download_pluginhub.py*), Bash(*uv run download_magnetarhub.py*), Bash(command -v graphify*), Bash(graphify*), Bash(*busybox* grep *), Bash(*busybox* find *), Bash(*busybox* cat *), Bash(*busybox* head *), Bash(*busybox* tail *), Bash(*busybox* ls*), Bash(*busybox* wc *), Bash(*busybox* sort *), Bash(*busybox* uniq *), Bash(*busybox* tree*)
 ---
@@ -67,15 +67,15 @@ Progressive documentation for Harmony patching (start with basics, then read adv
 ## Targets: Client and Server
 
 Plugins target one or both of:
-- **Client** — runs inside game client, loaded by [Pulsar](https://github.com/SpaceGT/Pulsar), released on [PluginHub](https://github.com/CometWorks/se1-pulsar-hub/).
-- **Server** — runs inside dedicated server, loaded by [Magnetar](https://magnetar.se), released on [MagnetarHub](https://github.com/CometWorks/magnetar-hub). Server plugins declare their configuration through Magnetar's PluginSdk; use **`se-dev-plugin-sdk`** skill for that. Admins configure server plugins remotely via [Quasar](https://github.com/CometWorks/quasar), the Magnetar control plane.
+- **Client** — runs inside game client, loaded by [Pulsar](https://github.com/SpaceGT/Pulsar), released on [Pulsar Hub](https://github.com/CometWorks/se1-pulsar-hub/).
+- **Server** — runs inside dedicated server, loaded by [Magnetar](https://magnetar.se), released on [Magnetar Hub](https://github.com/CometWorks/magnetar-hub). Server plugins declare their configuration through Magnetar's PluginSdk; use **`se-dev-plugin-sdk`** skill for that. Admins configure server plugins remotely via [Quasar](https://github.com/CometWorks/quasar), the Magnetar control plane.
 
 A client-only plugin uses [client plugin template](https://github.com/CometWorks/client-plugin-template). A plugin that also needs server side companion (or is server-only) uses [server plugin template](https://github.com/CometWorks/server-plugin-template), which has `ClientPlugin` target, `ServerPlugin` target and `Shared` project. See [ServerPlugin.md](ServerPlugin.md).
 
 ## Plugin Distribution
 
-Client plugins released exclusively on PluginHub. All client plugins must be open source, since they are compiled on
-player's machine from GitHub source revision identified by its PluginHub registration. Plugins are
+Client plugins released exclusively on Pulsar Hub. All client plugins must be open source, since they are compiled on
+player's machine from GitHub source revision identified by its Pulsar Hub registration. Plugins are
 reviewed for safety and security on submission, but only on best effort basis, without any legal guarantees.
 Plugins run native code and can do anything.
 
@@ -106,23 +106,23 @@ via [GraphifyUsage.md](../se-dev/GraphifyUsage.md).
 
 - [Pulsar](https://github.com/SpaceGT/Pulsar) Plugin loader for Space Engineers game client
 - [Pulsar Installer](https://github.com/StarCpt/Pulsar-Installer) Installer for Pulsar on Windows
-- [PluginHub](https://github.com/CometWorks/se1-pulsar-hub/) Public plugin registry for Pulsar
+- [Pulsar Hub](https://github.com/CometWorks/se1-pulsar-hub/) Public plugin registry for Pulsar
 - [Magnetar](https://magnetar.se) Plugin loader for Space Engineers dedicated server
-- [MagnetarHub](https://github.com/CometWorks/magnetar-hub) Public plugin registry for Magnetar
+- [Magnetar Hub](https://github.com/CometWorks/magnetar-hub) Public plugin registry for Magnetar
 
 ## Plugin Registries
 
 Two registries are searched together, both using the same GitHub-plugin XML schema:
 
-- **PluginHub** — client plugins (Pulsar). Older entries put `Owner/Repo` in `<Id>`; newer ones use a GUID `<Id>` and put the GitHub repo in `<RepoId>`.
-- **MagnetarHub** — server plugins (Magnetar). `<Id>` is a GUID; the GitHub repo is in `<RepoId>`.
+- **Pulsar Hub** — client plugins (Pulsar). Older entries put `Owner/Repo` in `<Id>`; newer ones use a GUID `<Id>` and put the GitHub repo in `<RepoId>`.
+- **Magnetar Hub** — server plugins (Magnetar). `<Id>` is a GUID; the GitHub repo is in `<RepoId>`.
 
 Preparation clones both into `Data/PluginHub` and `Data/MagnetarHub`. Refresh them with
 `uv run download_pluginhub.py` and `uv run download_magnetarhub.py`. To point at a local
 registry checkout instead of (or in addition to) the cloned ones, set
 `SE_PLUGIN_REGISTRY_DIR` to a registry root (a folder containing `Plugins/*.xml`).
 `list_plugins.py`, `download_plugin_source.py` and the indexer all read every configured
-registry; `list_plugins.py` tags each entry with `[PluginHub]` or `[MagnetarHub]`.
+registry; `list_plugins.py` tags each entry with `[Pulsar Hub]` or `[Magnetar Hub]`.
 
 ## Plugin Code Search
 

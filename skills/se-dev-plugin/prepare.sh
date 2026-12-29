@@ -22,12 +22,12 @@ log "Data Root: $DATA_ROOT"
 ensure_directory_link "Data" "$DATA_ROOT"
 mkdir -p Data/Sources
 
-log "Updating PluginHub registry"
+log "Updating Pulsar Hub registry"
 uv run python -u download_pluginhub.py
 
-log "Updating MagnetarHub registry"
+log "Updating Magnetar Hub registry"
 uv run python -u download_magnetarhub.py \
-    || log "WARNING: MagnetarHub registry update failed; continuing without it"
+    || log "WARNING: Magnetar Hub registry update failed; continuing without it"
 
 log "Indexing plugin code (skipped if no sources cloned yet)"
 uv run python -u index_plugins.py

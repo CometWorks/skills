@@ -48,8 +48,8 @@ def parse_plugin_xml(xml_file: Path) -> dict:
         if id_elem is not None and id_elem.text:
             plugin_info["id"] = id_elem.text.strip()
 
-        # The GitHub "Owner/Repo" reference comes from <RepoId> (MagnetarHub
-        # style, where <Id> is a GUID) and falls back to <Id> (PluginHub style,
+        # The GitHub "Owner/Repo" reference comes from <RepoId> (Magnetar Hub
+        # style, where <Id> is a GUID) and falls back to <Id> (Pulsar Hub style,
         # where <Id> itself is "Owner/Repo").
         plugin_info["repo"] = plugin_repo_ref(root)
 

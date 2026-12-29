@@ -7,7 +7,7 @@
 | Server plugin | [CometWorks/magnetar-hub](https://github.com/CometWorks/magnetar-hub) | `Plugins/` |
 | Quasar UI plugin | [CometWorks/quasar-hub](https://github.com/CometWorks/quasar-hub) | `Plugins/` |
 
-A plugin with a client and a server part goes to both PluginHub and MagnetarHub.
+A plugin with a client and a server part goes to both Pulsar Hub and Magnetar Hub.
 
 1. Make your repository public. You can develop in a private one, but the review needs public code.
 2. Commit and push the release, and put its full hash into `Commit`.
